@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学生管理系统 - 登录</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>学生管理系统</h1>
+      <p>支持多角色登录的学校管理平台（管理员 / 教师 / 学生）</p>
+    </header>
+
+    <!-- 登录界面 -->
+    <section class="card" id="login-view">
+      <h2>登录</h2>
+      <form id="login-form" class="login-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="login-username">账号<span class="required">*</span></label>
+            <input
+              type="text"
+              id="login-username"
+              name="login-username"
+              placeholder="请输入账号，如：admin / t01 / s01"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-password">密码<span class="required">*</span></label>
+            <input
+              type="password"
+              id="login-password"
+              name="login-password"
+              placeholder="默认密码：123456 或 admin123"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="login-role">身份</label>
+            <select id="login-role" name="login-role">
+              <option value="">自动识别</option>
+              <option value="admin">管理员</option>
+              <option value="teacher">教师</option>
+              <option value="student">学生</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary">登录</button>
+        </div>
+        <p class="form-tip">
+          示例账号：
+          管理员：admin / admin123；
+          教师：t01 / 123456；
+          学生：s01 / 123456。
+        </p>
+      </form>
+    </section>
+
+    <!-- 主应用界面（登录后可见） -->
+    <div id="app-view" class="hidden">
+      <section class="card app-bar">
+        <div class="user-info">
+          <span id="current-user-name">未登录</span>
+          <span class="tag" id="current-user-role-tag">-</span>
+        </div>
+        <nav class="app-nav">
+          <button class="btn nav-btn primary" data-target="student-section">学生信息</button>
+          <button class="btn nav-btn" data-target="course-section">课程与选课</button>
+          <button class="btn nav-btn" data-target="credit-section">学分与成绩</button>
+          <button class="btn nav-btn" data-target="timetable-section">课程表</button>
+          <button class="btn nav-btn" data-target="notice-section">公告通知</button>
+          <button class="btn nav-btn" data-target="stats-section">综合统计</button>
+          <button class="btn nav-btn" data-target="dorm-section">宿舍管理</button>
+          <button class="btn nav-btn" data-target="attendance-section">出勤情况</button>
+        </nav>
+        <div class="user-actions">
+          <button class="btn" id="logoutBtn">退出登录</button>
+        </div>
+      </section>
+
+      <!-- 学生信息管理界面 -->
+      <section id="student-section" class="section-visible">
+        <section class="card" id="student-manage-section">
+        <h2 id="student-section-title">学生管理</h2>
+        <p class="section-desc" id="student-section-desc">
+          管理员可以新增、编辑、删除学生，教师只能编辑学生信息，学生只能查看自己的信息。
+        </p>
+
+        <form id="student-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="studentId">学号<span class="required">*</span></label>
+              <input type="text" id="studentId" name="studentId" placeholder="如：20260001" required />
+            </div>
+            <div class="form-group">
+              <label for="name">姓名<span class="required">*</span></label>
+              <input type="text" id="name" name="name" placeholder="请输入姓名" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gender">性别</label>
+              <select id="gender" name="gender">
+                <option value="">请选择</option>
+                <option value="男">男</option>
+                <option value="女">女</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="age">年龄</label>
+              <input type="number" id="age" name="age" min="1" max="150" placeholder="如：18" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="className">班级</label>
+              <input type="text" id="className" name="className" placeholder="如：软件工程 1 班" />
+            </div>
+            <div class="form-group">
+              <label for="major">专业</label>
+              <input type="text" id="major" name="major" placeholder="如：计算机科学与技术" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dorm">宿舍</label>
+              <input type="text" id="dorm" name="dorm" placeholder="如：一公寓 3-402" />
+            </div>
+            <div class="form-group">
+              <label for="phone">联系电话</label>
+              <input type="tel" id="phone" name="phone" placeholder="手机或座机号码" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="saveBtn">保存学生</button>
+            <button type="button" class="btn" id="resetBtn">重置表单</button>
+          </div>
+          <p class="form-tip">
+            提示：学号必须唯一。管理员可以新增 / 删除学生，教师只能编辑学生信息，学生仅能维护自己的联系信息。
+          </p>
+        </form>
+      </section>
+
+        <section class="card" id="student-list-section">
+          <div class="card-header">
+            <h2>学生列表</h2>
+            <div class="toolbar">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="按学号或姓名搜索..."
+              />
+              <input
+                type="text"
+                id="filterCollege"
+                placeholder="按学院筛选..."
+              />
+              <input
+                type="text"
+                id="filterMajor"
+                placeholder="按专业筛选..."
+              />
+              <button class="btn" id="clearSearchBtn">清空搜索</button>
+              <button class="btn danger" id="clearAllBtn">清空全部数据</button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th data-key="studentId" class="sortable">学号</th>
+                  <th data-key="name" class="sortable">姓名</th>
+                  <th data-key="gender" class="sortable">性别</th>
+                  <th data-key="age" class="sortable">年龄</th>
+                  <th data-key="className" class="sortable">班级</th>
+                  <th data-key="major" class="sortable">专业</th>
+                  <th data-key="dorm" class="sortable">宿舍</th>
+                  <th data-key="phone" class="sortable">联系电话</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="student-tbody">
+                <!-- 学生数据行将由 JS 渲染 -->
+              </tbody>
+            </table>
+            <p id="empty-tip" class="empty-tip">暂无学生数据，请先在上方表单中添加。</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- 课程与选课 -->
+      <section id="course-section" class="section-hidden">
+        <section class="card">
+          <h2>课程管理与选课</h2>
+          <p class="section-desc" id="course-section-desc">
+            管理员 / 教师可以维护课程信息，学生可以进行选课和退课。
+          </p>
+
+          <form id="course-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="courseId">课程编号<span class="required">*</span></label>
+                <input type="text" id="courseId" name="courseId" placeholder="如：CS101" required />
+              </div>
+              <div class="form-group">
+                <label for="courseName">课程名称<span class="required">*</span></label>
+                <input type="text" id="courseName" name="courseName" placeholder="如：程序设计基础" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="courseCredit">学分</label>
+                <input type="number" id="courseCredit" name="courseCredit" min="0" step="0.5" placeholder="如：3" />
+              </div>
+              <div class="form-group">
+                <label for="courseTeacher">任课教师</label>
+                <input type="text" id="courseTeacher" name="courseTeacher" placeholder="如：张老师" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="courseTime">上课时间</label>
+                <input type="text" id="courseTime" name="courseTime" placeholder="如：周一第1-2节" />
+              </div>
+              <div class="form-group">
+                <label for="courseLocation">上课地点</label>
+                <input type="text" id="courseLocation" name="courseLocation" placeholder="如：教一 201" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="courseSaveBtn">保存课程</button>
+              <button type="button" class="btn" id="courseResetBtn">重置课程表单</button>
+            </div>
+            <p class="form-tip">
+              提示：学生只能进行选课 / 退课，不能修改课程信息。
+            </p>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>课程列表</h2>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>课程编号</th>
+                  <th>课程名称</th>
+                  <th>学分</th>
+                  <th>任课教师</th>
+                  <th>时间</th>
+                  <th>地点</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="course-tbody">
+              </tbody>
+            </table>
+            <p id="course-empty-tip" class="empty-tip">暂无课程数据，请先添加课程。</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- 学分与成绩 -->
+      <section id="credit-section" class="section-hidden">
+        <section class="card">
+          <h2>学分与成绩概览</h2>
+          <p class="section-desc" id="credit-section-desc">
+            学生可以查看已选课程及学分统计，教师 / 管理员可以按学号查询学生选课情况。
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="credit-student-id">查询学号</label>
+              <input type="text" id="credit-student-id" placeholder="不填则默认当前学生 / 所有学生" />
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button class="btn" id="creditQueryBtn" type="button">查询</button>
+            </div>
+          </div>
+
+          <div id="credit-summary"></div>
+        </section>
+      </section>
+
+      <!-- 课程表 -->
+      <section id="timetable-section" class="section-hidden">
+        <section class="card">
+          <h2>课程表</h2>
+          <p class="section-desc" id="timetable-section-desc">
+            根据学生选课自动生成简单课程表视图。
+          </p>
+          <div id="timetable-content"></div>
+        </section>
+      </section>
+
+      <!-- 公告通知 -->
+      <section id="notice-section" class="section-hidden">
+        <section class="card">
+          <h2>公告通知</h2>
+          <p class="section-desc">
+            管理员 / 教师可以发布公告，学生登录后仅查看与自己相关的通知。
+          </p>
+
+          <form id="notice-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="notice-title">标题<span class="required">*</span></label>
+                <input type="text" id="notice-title" placeholder="如：期末考试安排通知" required />
+              </div>
+              <div class="form-group">
+                <label for="notice-target">面向对象</label>
+                <select id="notice-target">
+                  <option value="all">全部用户</option>
+                  <option value="student">仅学生</option>
+                  <option value="teacher">仅教师</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label for="notice-content">内容</label>
+                <textarea id="notice-content" rows="3" placeholder="请输入公告详细内容"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="noticeSaveBtn">发布公告</button>
+              <button type="button" class="btn" id="noticeResetBtn">清空</button>
+            </div>
+            <p class="form-tip">
+              学生账号只能查看公告，不能发布或删除。
+            </p>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>公告列表</h2>
+          </div>
+          <div id="notice-list" class="notice-list"></div>
+        </section>
+      </section>
+
+      <!-- 综合统计 -->
+      <section id="stats-section" class="section-hidden">
+        <section class="card">
+          <h2>综合统计</h2>
+          <p class="section-desc">
+            按专业、宿舍维度统计学生人数，便于学校整体管理和分析。
+          </p>
+
+          <div class="stats-grid">
+            <div class="stats-card">
+              <h3>按专业统计</h3>
+              <div id="stats-major"></div>
+            </div>
+            <div class="stats-card">
+              <h3>按宿舍统计</h3>
+              <div id="stats-dorm"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- 宿舍管理 -->
+      <section id="dorm-section" class="section-hidden">
+        <section class="card">
+          <h2>宿舍管理</h2>
+          <p class="section-desc">
+            按宿舍查看学生名单，便于宿舍检查和晚点名管理。
+          </p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>宿舍</th>
+                  <th>人数</th>
+                  <th>学生名单</th>
+                </tr>
+              </thead>
+              <tbody id="dorm-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- 学生出勤情况 -->
+      <section id="attendance-section" class="section-hidden">
+        <section class="card">
+          <h2>学生出勤情况</h2>
+          <p class="section-desc">
+            记录学生上课出勤，包括正常、迟到、早退、旷课等情况。学生账号仅能查看自己的记录。
+          </p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="attend-student-id">学号</label>
+              <input id="attend-student-id" type="text" placeholder="不填则：学生=自己，教师/管理员=全部" />
+            </div>
+            <div class="form-group">
+              <label for="attend-course-id">课程编号</label>
+              <input id="attend-course-id" type="text" placeholder="如：CS101，可选填" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" id="attendQueryBtn" type="button">查询出勤</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>学号</th>
+                  <th>姓名</th>
+                  <th>课程</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      <span>数据存储方式：浏览器 localStorage（仅保存在本机当前浏览器中）</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

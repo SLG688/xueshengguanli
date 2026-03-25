@@ -1,0 +1,13 @@
+{
+  "name": "xuesheng-guanli-xitong",
+  "version": "1.0.0",
+  "description": "简单的前端学生管理系统示例（HTML/CSS/JavaScript + localStorage）。",
+  "private": true,
+  "scripts": {
+    "start": "echo 请直接用浏览器打开 index.html 文件运行本项目。"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}
+
